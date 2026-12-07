@@ -1,7 +1,13 @@
 Package: swineEval
+Type: Package
 Title: Object-Oriented Evaluation and Auditing of Swine Herd
         Performance
 Version: 0.1.2
+Date: 2026-17-07
+Authors@R: c(
+    person("Nitipong","Homwong", email="nitipong.h@ku.ac.th", role=c("aut","cre"),
+	comment=c(ORCID="0000-0002-3684-1026"))
+	)
 Authors@R: 
     person("Nitipong Homwong", role = c("aut", "cre"))
 Author: Nitipong Homwong [aut, cre]
@@ -11,6 +17,8 @@ Description: Provides an object-oriented framework combining S7, S3, and R6
     performance (ADG, FCR, ADFI, and mortality rate), alongside
     distribution-aware livestock statistics and QR-based linear modeling.
 License: MIT + file LICENSE
+BugReports: https://github.com/nhomwo/swineEval/issues
+URL: https://github.com/nhomwo/swineEval
 Encoding: UTF-8
 RoxygenNote: 7.3.2
 Depends: R (>= 4.1.0)
