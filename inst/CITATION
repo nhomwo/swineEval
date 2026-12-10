@@ -3,5 +3,6 @@ bibentry(
   title   = "swineEval: Object-Oriented Evaluation and Auditing of Swine Herd Performance",
   author  = person("Nitipong", "Homwong"),
   year    = "2026",
-  note    = "R package version 0.1.2"
+  note    = "R package version 0.1.2",
+  url	  = "https://github.com/nhomwo/swineEval"
 )
