@@ -1,3 +1,4 @@
+citHeader("To cite swineEval in publications use:")
 bibentry(
   bibtype = "Manual",
   title   = "swineEval: Object-Oriented Evaluation and Auditing of Swine Herd Performance",
