@@ -1,9 +1,10 @@
-citHeader("To cite swineEval in publications use:")
+citHeader("To cite pigmarketR in publications use:")
+
 bibentry(
   bibtype = "Manual",
-  title   = "swineEval: Object-Oriented Evaluation and Auditing of Swine Herd Performance",
-  author  = person(given = "N.", family = "Homwong"),
+  title   = "pigmarketR: Swine Finishing Market Weight Optimization and Split Marketing Analysis",
+  author  = person(given = "Nitipong", family = "Homwong"),
   year    = "2026",
-  note    = "R package version 0.1.2",
-  url	  = "https://github.com/nhomwo/swineEval"
+  note    = "R package version 0.2.1",
+  url     = "https://github.com/nhomwo/pigmarketR"
 )
