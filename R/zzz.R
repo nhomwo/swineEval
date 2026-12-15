@@ -10,5 +10,8 @@
 }
 
 .onAttach <- function(libname, pkgname) {
-   packageStartupMessage("Welcome to my swineEval package version 0.1.2")
+   packageStartupMessage("Welcome to my swineEval package version 0.1.2\n
+                               Department of Animal Science\n
+                          Faculty of Agriculture at Kamphaeng Saen\n
+                                  Kasetsart University")
 }
