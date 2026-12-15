@@ -22,31 +22,38 @@ library(swineEval)
 packageVersion("swineEval")
 citation("swineEval")
 
-# 1. คำนวณ Performance แยกตาม batch_id หรือ farm_id พร้อมค่า Mean, SD และ %CV ของฟาร์ม
+# 1. อ่านไฟล์ Excel ก่อนแล้วค่อยส่งเข้า audit_batch()
+df_xl <- read_swine_excel("pig_performance.xlsx")
+
+# ส่งชื่อไฟล์ Excel เข้า audit_batch() โดยตรง
+rep_xl <- audit_batch(df_xl)
+#วิเคราะห์ไฟล์ Excel (เช่น pig_performance.xlsx) ได้โดยตรง
+rep_xl <- audit_batch("pig_performance.xlsx")
+
+print(rep_xl)
+summary(rep_xl)
+
+# สามารถตั้งค่า Benchmark ได้
+rep_xl2 <- audit_batch(df_xl, min_adg = 0.85, max_fcr = 2.55, max_mort = 3.0)
+print(rep_xl2)
+summary(rep_xl2)
+
+# 2. อ่านด้วย readxl::read_excel() โดยตรง (ระบบจะ trim ชื่อคอลัมน์ให้อัตโนมัติ)
+df_raw <- readxl::read_excel("pig_performance.xlsx")
+print(audit_batch(df_raw))
+
+# 3. บันทึกเข้า R6 HerdAuditLogger
+logger <- HerdAuditLogger$new("KU Swine Complex")
+logger$log_from_excel("pig_performance.xlsx")
+logger$to_data_frame()
+logger$get_alerts()
+
+# 4. วิเคราะห์แยกตาม batch_id (แสดงตารางรายรุ่น + ตาราง Mean, SD และ %CV รายฟาร์ม)
 perf_batch <- swineEval("pig_performance.xlsx", by = "batch_id")
 print(perf_batch)
-perf_batch$farm_summary   # ตาราง Mean, SD และ %CV ของแต่ละฟาร์ม
+perf_batch$farm_summary        # ดูเฉพาะตาราง Mean, SD และ %CV ของแต่ละฟาร์ม
 
+# 5. วิเคราะห์แยกตาม farm_id (แสดงสมรรถภาพรวมฟาร์ม + Mean, SD และ %CV)
 perf_farm <- swineEval("pig_performance.xlsx", by = "farm_id")
 print(perf_farm)
-as.data.frame(perf_farm)
-
-# สามารถใช้ eval_performance() ซึ่งเป็นฟังก์ชันเดียวกันได้เช่นกัน
-eval_performance("pig_performance.xlsx", by = "farm_id")
-
-# 2. ประเมินจากวัตถุ SwineBatch หลายรุ่นผ่าน as.data.frame() และ audit_batch()
-b1 <- SwineBatch(
-  batch_id = "B2026-01", farm_id = "KU-01",
-  n_start = 200, n_end = 196, days = 100,
-  initial_wt = 25.0, final_wt = 113.0, total_feed = 43100
-)
-b2 <- SwineBatch(
-  batch_id = "B2026-02", farm_id = "KU-01",
-  n_start = 200, n_end = 190, days = 105,
-  initial_wt = 25.0, final_wt = 108.0, total_feed = 43100
-)
-a <- as.data.frame(b1, b2)
-rep1 <- audit_batch(a)
-print(rep1)
-summary(rep1)
 ```
