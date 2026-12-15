@@ -6,10 +6,13 @@
 
 ```r
 # 1. ติดตั้งแพ็กเกจที่จำเป็น (รวมถึง readxl สำหรับอ่านไฟล์ Excel)
-install.packages(c("S7", "R6", "readxl"))
+install.packages(c("S7", "R6", "readxl", "pak"))
 
 # 2. ติดตั้งแพ็กเกจ swineEval จากไฟล์ .tar.gz
 install.packages("swineEval_0.1.2.tar.gz", repos = NULL, type = "source")
+
+# 3. ติดตั้งแพ็กเกจ swineEval จาก GibHub
+pak::pak("nhomwo/swineEval") #  ติดตั้งแพ็กเกจจาก GibHub
 ```
 
 ## ตัวอย่างการใช้งาน (Quick Start)
