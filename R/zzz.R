@@ -10,12 +10,14 @@
 }
 
 .onAttach <- function(libname, pkgname) {
-  msg <- paste(
-    "Welcome to my swineEval package version 0.2.1",
-    "Department of Animal Science",
-    "Faculty of Agriculture at Kamphaeng Saen",
-    "Kasetsart University",
-    sep = "\n"
-  )
-  packageStartupMessage(msg)
+   msg <- paste(
+      "Welcome to my swineEval package version 0.1.2",
+      "Department of Animal Science",
+      "Faculty of Agriculture at Kamphaeng Saen",
+      "Kasetsart University",
+      sep = "\n"
+   )
+   packageStartupMessage(msg)
 }
+
+
